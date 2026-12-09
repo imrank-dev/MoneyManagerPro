@@ -1,0 +1,128 @@
+<Window x:Class="MoneyManagerPro.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Money Manager Pro — v1.5.0" Height="850" Width="1440" MinHeight="700" MinWidth="1100"
+ WindowStartupLocation="CenterScreen" Icon="/Assets/app-icon.png" Background="{DynamicResource WindowBackground}" FontFamily="Segoe UI">
+ <Window.Resources>
+  <Style x:Key="NavButton" TargetType="Button">
+   <Setter Property="Height" Value="46"/><Setter Property="Margin" Value="0,3"/>
+   <Setter Property="Padding" Value="16,0"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource SidebarText}"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="FontSize" Value="14"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="9"><ContentPresenter VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="{DynamicResource NavHover}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="FieldLabel" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#69758A"/></Style>
+  <Style TargetType="DataGrid"><Setter Property="Background" Value="{DynamicResource CardBackground}"/><Setter Property="Foreground" Value="{DynamicResource MainText}"/><Setter Property="BorderThickness" Value="0"/><Setter Property="RowHeight" Value="36"/><Setter Property="FontSize" Value="12"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="GridLinesVisibility" Value="None"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="AutoGenerateColumns" Value="False"/></Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}">
+   <Grid Margin="18">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <StackPanel Orientation="Horizontal" Margin="8,12,0,35">
+      <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentBrush}"><TextBlock Text="₨" Foreground="White" FontSize="23" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="MONEY MANAGER" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource SidebarText}"/><TextBlock Text="PERSONAL FINANCE" FontSize="9" Foreground="#8D9AB0"/></StackPanel>
+     </StackPanel>
+     <TextBlock Text="OVERVIEW" Foreground="#8390A6" FontSize="10" FontWeight="Bold" Margin="12,0,0,8"/>
+     <Button Style="{StaticResource NavButton}" Background="{DynamicResource NavSelected}" Foreground="{DynamicResource AccentText}" Content="▦    Dashboard" Click="DashboardNav_Click"/>
+     <TextBlock Text="ACTIVITY" Foreground="#8390A6" FontSize="10" FontWeight="Bold" Margin="12,18,0,6"/>
+     <Button Style="{StaticResource NavButton}" Content="⇄    Transactions" Click="TransactionsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▦    Calendar &amp; History" Click="CalendarNav_Click"/>
+     <TextBlock Text="ACCOUNTS &amp; PLANNING" Foreground="#8390A6" FontSize="10" FontWeight="Bold" Margin="12,18,0,6"/>
+     <Button Style="{StaticResource NavButton}" Content="▣    Accounts" Click="AccountsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="⇆    Transfers" Click="TransferNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▤    Credit Cards" Click="CreditCardsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="◷    Budgets" Click="BudgetsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="◷    Recurring &amp; Installments" Click="RecurringNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▧    Categories &amp; Tags" Click="CategoriesNav_Click"/>
+     <TextBlock Text="INSIGHTS &amp; TOOLS" Foreground="#8390A6" FontSize="10" FontWeight="Bold" Margin="12,18,0,6"/>
+     <Button Style="{StaticResource NavButton}" Content="◉    Statistics" Click="StatisticsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▥    Assets &amp; Liabilities" Click="AssetsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▧    Documents &amp; Receipts" Click="DocumentsNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="▣    Backup &amp; Restore" Click="BackupNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="⚙    Advanced Finance Tools" Click="AdvancedNav_Click"/>
+     <TextBlock Text="PREFERENCES" Foreground="#8390A6" FontSize="10" FontWeight="Bold" Margin="12,18,0,6"/>
+     <Button x:Name="UsersNavButton" Style="{StaticResource NavButton}" Content="♙    User Management" Click="UsersNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="◐    Theme &amp; Appearance" Click="ThemeNav_Click"/>
+     <Button Style="{StaticResource NavButton}" Content="⚙    Settings" Click="SettingsNav_Click"/>
+     <Separator Margin="10,10,10,8" Background="#D8DED8"/>
+     <Button Style="{StaticResource NavButton}" Content="ⓘ    About" Click="AboutNav_Click"/>
+     </StackPanel>
+    </ScrollViewer>
+     <StackPanel Grid.Row="1" Margin="0,12,0,0">
+      <Border Background="{DynamicResource NavHover}" CornerRadius="10" Padding="11" Margin="0,0,0,8">
+       <StackPanel><TextBlock Text="SIGNED IN" Foreground="#8390A6" FontSize="9" FontWeight="Bold"/><TextBlock x:Name="CurrentUserFooterText" Foreground="{DynamicResource SidebarText}" FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+      </Border>
+      <Button Content="⇥    Sign out / Switch user" HorizontalContentAlignment="Center" Padding="10,9" Background="{DynamicResource AccentBrush}" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Margin="0,0,0,8" Click="SignOut_Click"/>
+      <TextBlock Text="MONEY MANAGER PRO  •  v1.5.0" Foreground="#8390A6" FontSize="9" Margin="8,0"/>
+     </StackPanel>
+    </Grid>
+  </Border>
+  <Grid Grid.Column="1" x:Name="DashboardContent" Margin="32,25,32,25">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid Grid.Row="0" Margin="0,0,0,25">
+    <StackPanel><TextBlock Text="Good day!" FontSize="13" Foreground="{DynamicResource MutedText}"/><TextBlock Text="Your financial overview" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource MainText}" Margin="0,3,0,0"/><TextBlock x:Name="CurrentDateTimeText" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" Margin="0,6,0,0"/><TextBlock x:Name="MonthLabel" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,3,0,0"/></StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Button x:Name="ThemeButton" Content="🎨  Theme" Padding="15,10" Margin="0,0,10,0" Click="ThemeButton_Click"/>
+     <Button Content="+  Add transaction" Padding="18,11" Background="{DynamicResource AccentBrush}" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Click="AddTransaction_Click"/>
+    </StackPanel>
+   </Grid>
+   <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,22">
+    <Border Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="19" Margin="0,0,12,0"><StackPanel><TextBlock Text="TOTAL BALANCE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedText}"/><TextBlock x:Name="BalanceText" Text="Rs. 0.00" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource MainText}" Margin="0,12,0,5"/><TextBlock x:Name="NetWorthText" Text="Net worth: Rs. 0.00" FontSize="11" Foreground="{DynamicResource MutedText}"/></StackPanel></Border>
+    <Border Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="19" Margin="0,0,12,0"><StackPanel><TextBlock Text="INCOME THIS MONTH" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedText}"/><TextBlock x:Name="IncomeText" Text="Rs. 0.00" FontSize="25" FontWeight="Bold" Foreground="#16A36A" Margin="0,12,0,5"/><TextBlock Text="Money received" FontSize="11" Foreground="{DynamicResource MutedText}"/></StackPanel></Border>
+    <Border Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="19" Margin="0,0,12,0"><StackPanel><TextBlock Text="EXPENSES THIS MONTH" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedText}"/><TextBlock x:Name="ExpenseText" Text="Rs. 0.00" FontSize="25" FontWeight="Bold" Foreground="#E05B63" Margin="0,12,0,5"/><TextBlock Text="Money spent" FontSize="11" Foreground="{DynamicResource MutedText}"/></StackPanel></Border>
+    <Border Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="19"><StackPanel><TextBlock Text="MONTHLY NET" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource MutedText}"/><TextBlock x:Name="NetText" Text="Rs. 0.00" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource MainText}" Margin="0,12,0,5"/><TextBlock Text="Income minus expenses" FontSize="11" Foreground="{DynamicResource MutedText}"/></StackPanel></Border>
+   </UniformGrid>
+   <Grid Grid.Row="2" Margin="0,0,0,20">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="20" Margin="0,0,12,0">
+     <StackPanel><TextBlock Text="Monthly cash flow" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource MainText}"/><TextBlock Text="Income and expenses for the current month" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,4,0,15"/>
+      <Grid Height="115"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel VerticalAlignment="Bottom" Margin="18,0,18,0"><TextBlock x:Name="IncomeChartValue" Text="Rs. 0" Foreground="#16A36A" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,6"/><Border x:Name="IncomeBar" Height="12" Background="#16A36A" CornerRadius="5" VerticalAlignment="Bottom"/><TextBlock Text="Income" Foreground="{DynamicResource MutedText}" HorizontalAlignment="Center" Margin="0,8,0,0"/></StackPanel>
+       <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="18,0,18,0"><TextBlock x:Name="ExpenseChartValue" Text="Rs. 0" Foreground="#E05B63" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,6"/><Border x:Name="ExpenseBar" Height="12" Background="#E05B63" CornerRadius="5" VerticalAlignment="Bottom"/><TextBlock Text="Expenses" Foreground="{DynamicResource MutedText}" HorizontalAlignment="Center" Margin="0,8,0,0"/></StackPanel>
+      </Grid>
+     </StackPanel>
+    </Border>
+    <Border Grid.Column="1" Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="20">
+     <StackPanel><TextBlock Text="Quick actions" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource MainText}"/><TextBlock Text="Manage your daily finances" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,4,0,17"/>
+      <Button Content="+   Add income or expense" Height="42" Background="{DynamicResource AccentBrush}" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Click="AddTransaction_Click" Margin="0,0,0,10"/>
+      <Button Content="⇆   Transfer between accounts" Height="40" Click="TransferNav_Click" Margin="0,0,0,10"/>
+      <Button Content="↻   Refresh dashboard" Height="40" Click="Refresh_Click" Margin="0,0,0,10"/>
+      <TextBlock Text="Budget status" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MainText}" Margin="0,6,0,3"/>
+      <TextBlock x:Name="BudgetStatusText" Text="No budgets set up for this month." FontSize="11" Foreground="{DynamicResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      <Button Content="View budgets" Height="34" Click="BudgetsNav_Click" Margin="0,0,0,8"/>
+      <TextBlock Text="Your records are saved locally on this PC." FontSize="11" Foreground="{DynamicResource MutedText}" TextWrapping="Wrap" Margin="0,7,0,0"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+   <Border Grid.Row="3" Background="{DynamicResource CardBackground}" CornerRadius="13" Padding="20">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
+      <StackPanel><TextBlock Text="Recent transactions" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource MainText}"/><TextBlock Text="Your latest financial activity" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,4,0,0"/></StackPanel>
+      <Button Content="＋ Add new" HorizontalAlignment="Right" Padding="13,7" Margin="20,0,0,0" Click="AddTransaction_Click"/>
+     </StackPanel>
+     <DataGrid x:Name="TransactionsGrid" IsReadOnly="True" CanUserResizeRows="False" SelectionMode="Single">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="DATE" Binding="{Binding TransactionDate, StringFormat={}{0:dd MMM yyyy}}" Width="130"/>
+       <DataGridTextColumn Header="TYPE" Binding="{Binding Type}" Width="100"/>
+       <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="*"/>
+       <DataGridTextColumn Header="ACCOUNT" Binding="{Binding Account}" Width="120"/>
+       <DataGridTextColumn Header="NOTE" Binding="{Binding Note}" Width="*"/>
+       <DataGridTextColumn Header="AMOUNT" Binding="{Binding AmountDisplay}" Width="140"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Grid Grid.Column="1" x:Name="FeatureView" Visibility="Collapsed" Margin="24">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <DockPanel Grid.Row="0" Margin="0,0,0,14">
+    <Button Content="←  Dashboard" Padding="14,8" Click="DashboardNav_Click" DockPanel.Dock="Right"/>
+    <TextBlock x:Name="FeatureTitle" Text="Feature" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource MainText}" VerticalAlignment="Center"/>
+   </DockPanel>
+   <ContentControl x:Name="FeatureContentHost" Grid.Row="1"/>
+  </Grid>
+ </Grid>
+</Window>
