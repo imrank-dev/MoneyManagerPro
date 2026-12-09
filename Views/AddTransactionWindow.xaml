@@ -1,0 +1,25 @@
+<Window x:Class="MoneyManagerPro.Views.AddTransactionWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Add transaction" Height="790" Width="520" MinHeight="650" WindowStartupLocation="CenterOwner"
+ ResizeMode="CanResize" Background="#EEEFEA" FontFamily="Segoe UI">
+ <Window.Resources><Style x:Key="FieldLabel" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#69758A"/></Style></Window.Resources>
+ <Grid Margin="24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel><TextBlock Text="Transaction details" FontSize="25" FontWeight="Bold" Foreground="#172033"/><TextBlock Text="Record income or expenses with supporting information." Foreground="#758096" Margin="0,5,0,18"/></StackPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel>
+   <TextBlock Text="TYPE" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="TypeBox" Height="36" SelectedIndex="1" Margin="0,5,0,12" SelectionChanged="Type_Changed"><ComboBoxItem Content="Income"/><ComboBoxItem Content="Expense"/></ComboBox>
+   <TextBlock x:Name="AmountLabel" Text="AMOUNT" Style="{StaticResource FieldLabel}"/><TextBox x:Name="AmountBox" Height="38" FontSize="18" Padding="10" Margin="0,5,0,12"/>
+   <TextBlock Text="CATEGORY" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="CategoryBox" Height="36" SelectedIndex="0" Margin="0,5,0,12" IsEditable="True"><ComboBoxItem Content="Food"/><ComboBoxItem Content="Transport"/><ComboBoxItem Content="Bills"/><ComboBoxItem Content="Shopping"/><ComboBoxItem Content="Salary"/><ComboBoxItem Content="Business"/><ComboBoxItem Content="Health"/><ComboBoxItem Content="Other"/></ComboBox>
+   <TextBlock Text="SUBCATEGORY" Style="{StaticResource FieldLabel}"/><TextBox x:Name="SubcategoryBox" Height="34" Padding="8" Margin="0,5,0,12"/>
+   <TextBlock Text="ACCOUNT" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="AccountBox" Height="36" Margin="0,5,0,12"/>
+   <TextBlock Text="DATE" Style="{StaticResource FieldLabel}"/><DatePicker x:Name="DateBox" Height="34" Margin="0,5,0,12"/>
+   <TextBlock Text="PAYER / STORE / RECIPIENT" Style="{StaticResource FieldLabel}"/><TextBox x:Name="PayeeBox" Height="34" Padding="8" Margin="0,5,0,12"/>
+   <TextBlock Text="DESCRIPTION" Style="{StaticResource FieldLabel}"/><TextBox x:Name="DescriptionBox" Height="55" Padding="8" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5,0,12"/>
+   <TextBlock Text="NOTES" Style="{StaticResource FieldLabel}"/><TextBox x:Name="NoteBox" Height="55" Padding="8" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5,0,12"/>
+   <TextBlock Text="TAGS (COMMA SEPARATED)" Style="{StaticResource FieldLabel}"/><TextBox x:Name="TagsBox" Height="34" Padding="8" Margin="0,5,0,12"/>
+   <TextBlock Text="RECEIPT / DOCUMENT" Style="{StaticResource FieldLabel}"/><DockPanel Margin="0,5,0,8"><Button Content="Browse…" DockPanel.Dock="Right" Padding="12,5" Click="BrowseReceipt_Click"/><TextBox x:Name="ReceiptBox" Height="34" Padding="8" IsReadOnly="True"/></DockPanel>
+   <CheckBox x:Name="BookmarkBox" Content="Bookmark this transaction" Margin="0,5,0,12"/>
+  </StackPanel></ScrollViewer>
+  <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0"><Button Content="Cancel" Width="100" Height="40" Margin="0,0,10,0" Click="Cancel_Click"/><Button Content="Save transaction" Width="145" Height="40" Background="{DynamicResource AccentBrush}" Foreground="White" BorderThickness="0" FontWeight="SemiBold" Click="Save_Click"/></StackPanel>
+ </Grid>
+</Window>
